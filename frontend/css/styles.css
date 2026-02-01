@@ -1,0 +1,66 @@
+/* Paleta: verdes e marrons */
+:root{
+  --green-dark:#1E5631;
+  --green:#2E8B57;
+  --green-light:#A7D7A6;
+  --brown-dark:#5B3A29;
+  --brown:#B08B6C;
+  --bg:#F5F5F2;
+  --text:#1E5631;
+  --panel:#FFFFFF;
+}
+
+*{box-sizing:border-box}
+html,body,#map{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+.container{max-width:1200px;margin:0 auto;padding:16px}
+.site-header{background:linear-gradient(90deg,var(--green) 0%,var(--green-dark) 100%);color:white;padding:18px 0}
+.header-inner{display:flex;align-items:center;gap:12px}
+.brand{margin:0;font-size:1.4rem;font-weight:700}
+.tag{margin:0;opacity:0.95}
+
+.main-grid{display:grid;grid-template-columns:320px 260px 1fr;gap:16px;margin-top:18px}
+.panel{background:var(--panel);border:1px solid rgba(88,70,60,0.08);border-radius:10px;padding:16px;box-shadow:0 2px 6px rgba(30,86,49,0.04)}
+.form-panel .field{margin-bottom:12px}
+.field label{display:block;font-size:0.9rem;margin-bottom:6px}
+.field input[type=text],.field input[type=number],.field select{width:100%;padding:10px;border:1px solid #dcd6cf;border-radius:6px;background:#fff}
+.row{display:flex;gap:12px}
+.field.half{flex:1}
+.actions{display:flex;gap:8px;margin-top:8px}
+.btn{padding:10px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--green);color:#fff}
+.btn.primary:hover{background:var(--green-dark)}
+.btn.secondary{background:transparent;color:var(--brown-dark);border:1px solid rgba(88,70,60,0.12)}
+.btn.secondary:hover{background:rgba(176,139,108,0.06)}
+
+.results-panel h2{margin-top:0}
+#results p{margin:8px 0}
+.notes{margin-top:12px;color:#666}
+
+.map-panel{min-height:420px;padding:8px}
+#map{border-radius:8px}
+
+.site-footer{padding:14px 0;text-align:center;color:rgba(30,86,49,0.8);margin-top:18px}
+
+/* Responsivo */
+@media (max-width:1000px){
+  .main-grid{grid-template-columns:1fr 320px;grid-template-rows:auto 1fr}
+  .map-panel{grid-column:1/3}
+}
+@media (max-width:720px){
+  .main-grid{grid-template-columns:1fr;}
+  .map-panel{order:3}
+}
+
+/* Pequenos ajustes para leaflet controls */
+.leaflet-container{font-family:inherit}
+.leaflet-control-attribution{display:none}
+
+/* Indicador de carregamento simples */
+.loading{opacity:0.7;pointer-events:none}

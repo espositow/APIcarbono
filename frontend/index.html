@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora de Carbono</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-sA+e2kGk0k2k0v+gk1a7n6Q2s3bY7o3p2hZf+3b0m6A=" crossorigin="" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">EcoRota</h1>
+      <p class="tag">Calcule emissões e economia de carbono</p>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="panel form-panel">
+      <form id="route-form">
+        <div class="field">
+          <label for="origin">Origem</label>
+          <input id="origin" name="origin" type="text" placeholder="Rua, cidade ou coordenadas" required />
+        </div>
+
+        <div class="field">
+          <label for="destination">Destino</label>
+          <input id="destination" name="destination" type="text" placeholder="Rua, cidade ou coordenadas" required />
+        </div>
+
+        <div class="row">
+          <div class="field half">
+            <label for="vehicle">Veículo</label>
+            <select id="vehicle" name="vehicle">
+              <option value="BICYCLE">Bicicleta</option>
+              <option value="CAR_COMBUSTION" selected>Carro (combustão)</option>
+              <option value="CAR_ELECTRIC">Carro (elétrico)</option>
+              <option value="BUS">Ônibus</option>
+            </select>
+          </div>
+
+          <div class="field half">
+            <label for="passengers">Passageiros</label>
+            <input id="passengers" name="passengers" type="number" min="1" value="1" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="electricIntensity">Intensidade elétrica (gCO2/kWh) — opcional</label>
+          <input id="electricIntensity" name="electricIntensity" type="number" min="0" placeholder="Ex: 400" />
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Calcular rota</button>
+          <button type="button" id="clear-btn" class="btn secondary">Limpar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel results-panel">
+      <h2>Resultados</h2>
+      <div id="results">
+        <p><strong>Distância:</strong> <span id="distance">—</span></p>
+        <p><strong>Emissão:</strong> <span id="emission">—</span></p>
+        <p><strong>Emissão referência (carro):</strong> <span id="refEmission">—</span></p>
+        <p><strong>Economia:</strong> <span id="saved">—</span></p>
+      </div>
+      <div id="notes" class="notes">
+        <small>Dica: use endereços completos para resultados mais precisos.</small>
+      </div>
+    </section>
+
+    <section class="map-panel">
+      <div id="map" style="width:100%;height:100%;min-height:420px;border-radius:8px;overflow:hidden"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Paleta: verdes e marrons — projeto exemplo</small>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-o9N1j8g5Y4e3gq3v2bq6J8s6x4s2v7z5q3p5m8s0k8=" crossorigin=""></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

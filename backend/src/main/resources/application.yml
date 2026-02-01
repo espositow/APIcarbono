@@ -1,0 +1,17 @@
+server:
+  port: 8080
+
+# Configure sua chave OpenRouteService aqui (opcional)
+# Substitua por sua chave real ou defina como variável de ambiente/prop JVM (-Dors.api.key=...)
+ors:
+  api:
+    key: "YOUR_ORS_KEY_HERE"
+
+spring:
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+
+logging:
+  level:
+    root: INFO
+    com.ecorota.carbon: DEBUG
